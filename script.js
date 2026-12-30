@@ -18,13 +18,13 @@ const buttons = [
   { label: "7", type: "digit" },
   { label: "8", type: "digit" },
   { label: "9", type: "digit" },
-  { label: "*", type: "operator" },
+  { label: "x", type: "operator" },
 
   // Row 3
   { label: "4", type: "digit" },
   { label: "5", type: "digit" },
   { label: "6", type: "digit" },
-  { label: "-", type: "operator" },
+  { label: "–", type: "operator" },
 
   // Row 4
   { label: "1", type: "digit" },
