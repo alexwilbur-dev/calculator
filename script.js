@@ -8,25 +8,35 @@ const keypad = document.querySelector("#keypad");
 
 // Create the buttons for the numbers
 const buttons = [
-    { label: "AC", type: "clear" },
-    { label: "+/-", type: "modifier" },
-    { label: "%", type: "modifier" },
-    { label: "/", type: "operator" },
-    { label: "7", type: "digit" },
-    { label: "8", type: "digit" },
-    { label: "9", type: "digit" },
-    { label: "*", type: "operator" },
-    { label: "4", type: "digit" },
-    { label: "5", type: "digit" },
-    { label: "6", type: "digit" },
-    { label: "-", type: "operator" },
-    { label: "1", type: "digit" },
-    { label: "2", type: "digit" },
-    { label: "3", type: "digit" },
-    { label: "+", type: "operator" },
-    { label: "0", type: "digit" },
-    { label: ".", type: "decimal" },
-    { label: "=", type: "equals" }
+  // Row 1
+  { label: "⌫", type: "delete" },
+  { label: "AC", type: "clear" },
+  { label: "%", type: "modifier" },
+  { label: "/", type: "operator" },
+
+  // Row 2
+  { label: "7", type: "digit" },
+  { label: "8", type: "digit" },
+  { label: "9", type: "digit" },
+  { label: "*", type: "operator" },
+
+  // Row 3
+  { label: "4", type: "digit" },
+  { label: "5", type: "digit" },
+  { label: "6", type: "digit" },
+  { label: "-", type: "operator" },
+
+  // Row 4
+  { label: "1", type: "digit" },
+  { label: "2", type: "digit" },
+  { label: "3", type: "digit" },
+  { label: "+", type: "operator" },
+
+  // Row 5
+  { label: "+/-", type: "modifier" },
+  { label: "0", type: "digit" },
+  { label: ".", type: "decimal" },
+  { label: "=", type: "equals" }
 ];
 
 buttons.forEach(({ label, type }) => {
@@ -69,9 +79,22 @@ buttons.forEach(({ label, type }) => {
 
                 currentOperand.textContent = String(result);
             }
-       } else if (type === "clear") {
-            currentOperand.textContent = 0;
-       } 
+       } else if (type === "delete") {
+            const currentText = currentOperand.textContent;
+
+            if (currentText === "Error" || currentText.length === 1) {
+                // Reset to "0" if only one digit is left or an error is showing
+                currentOperand.textContent = "0";
+            } else if (currentText.endsWith(" ")) {
+                // Remove the operator and both surrounding spaces (e.g., "12 + " -> "12")
+                currentOperand.textContent = currentText.slice(0, -3);
+            } else {
+                // Remove the single last digit or decimal point
+                currentOperand.textContent = currentText.slice(0, -1);
+            }
+        } else if (type === "clear") {
+            currentOperand.textContent = 0; 
+        } 
     });
 });
 

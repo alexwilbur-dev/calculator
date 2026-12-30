@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#display,
+#keypad {
+  width: 340px;
+}
+
+#display {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 110px;
+  padding: 16px 12px;
+  overflow: hidden;
+}
+
+#current-operand {
+  font-size: 3.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #ffffff;
+  word-break: break-all;
+}
+
+#keypad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc((100% - 36px) / 4);
+  height: 58px;
+  border: none;
+  border-radius: 9999px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.2);
+}
+
+.btn:active {
+  filter: brightness(1.4);
+}
+
+/* Digits (0-9) and Decimal (.): Dark charcoal gray */
+.digit,
+.decimal {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+/* Top action buttons (AC, +/-, %): Medium slate gray */
+.clear,
+.modifier,
+.delete {
+  background-color: #5c5c5f;
+  color: #ffffff;
+}
+
+
+/* Operators (+, -, *, /) and Equals (=): Vivid iOS orange */
+.operator,
+.equals {
+  background-color: #ff9f0a;
+  color: #ffffff;
+  font-size: 1.75rem;
+}
